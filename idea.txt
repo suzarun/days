@@ -1,0 +1,94 @@
+made for : Pooja Pandey ( Pooju)
+Made by : Arun Neupane
+app name : Still
+short desc : Counting the heartbeats between our last hello and our next.
+fully offline support PWA,  icons inside pwa-icons folder inside public
+
+Create a responsive, modern, emotionally expressive web application that acts as a “time since we last talked” counter. The tone should be poetic, minimal, and deeply atmospheric—not flashy or cluttered.
+
+CORE FUNCTIONALITY:
+
+* Allow the user to input a specific past date and time.
+* Dynamically calculate and display the time elapsed since that moment in:
+  days, hours, minutes, and seconds.
+* The counter must update in real-time (every second).
+* It should work for any visitor based on their current local time.
+
+DESIGN & UI:
+
+* Use a clean, minimal layout with the counter as the central focus.
+* Typography should be elegant and readable (soft serif or modern sans-serif pairing).
+* Ensure proper visual hierarchy:
+
+  * Large, prominent counter numbers
+  * Smaller supporting text beneath
+* Use a soft, romantic color palette (examples: deep navy, muted pinks, warm beige, soft gradients).
+* Avoid harsh contrasts; aim for smooth, eye-friendly tones.
+* Add subtle animations:
+
+  * Fade-in on load
+  * Gentle transitions for number changes
+  * Optional slow-moving background elements (stars, particles, gradient shifts)
+
+RESPONSIVENESS:
+
+* Fully responsive across mobile, tablet, and desktop.
+* Use flexible layouts (Flexbox or Grid).
+* Ensure text scales properly (use relative units like rem/em).
+* Maintain spacing and readability on small screens.
+* Touch-friendly interactions for mobile users.
+
+EMOTIONAL / POETIC FEATURES:
+
+* Display a dynamic message that changes based on elapsed time:
+  (e.g., a few days → reflective, months → nostalgic, long time → acceptance)
+* Include a hidden or expandable “memories” section:
+
+  * Contains short poetic lines or notes
+* Add small scattered poetic phrases across the page (subtle, not overwhelming)
+* Include a “What if I reached out today?” button:
+
+  * On click, pause or overlay the counter and show a reflective message
+
+INTERACTIVITY:
+
+* Smooth transitions when opening hidden sections
+* Optional background music toggle (off by default)
+* Avoid autoplay audio
+
+PERFORMANCE:
+
+* Lightweight and fast-loading
+* Optimize animations to not affect performance
+* No unnecessary libraries unless needed
+
+ACCESSIBILITY:
+
+* Maintain good contrast for readability
+* Use semantic HTML
+* Ensure keyboard navigability where applicable
+
+PWA (PROGRESSIVE WEB APP):
+
+* Make the app installable as a PWA
+* Include:
+
+  * manifest.json (name, icons, theme color, display mode)
+  * service worker for offline support (cache essential assets)
+* Ensure it works offline at least for the core counter functionality
+* Add a simple install prompt or guidance
+
+CODE QUALITY:
+
+* Use clean, well-structured HTML, CSS, and JavaScript
+* Comment important logic (especially time calculations and dynamic messaging)
+* Separate concerns (HTML structure, CSS styling, JS logic)
+
+EXTRA DETAILS:
+
+* Use smooth easing functions for animations
+* Add slight hover/tap feedback on interactive elements
+* Keep the experience calm, intimate, and personal
+
+FINAL GOAL:
+The result should feel like a digital poem, not just a tool—a quiet, emotional experience centered around time, memory, and absence.
