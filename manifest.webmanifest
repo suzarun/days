@@ -1,0 +1,35 @@
+{
+  "id": "/days/",
+  "name": "Still | I loved you, and I still do",
+  "short_name": "Still",
+  "description": "Counting the heartbeats between our last hello and our next. One star for every day, two houses, and a letter you can keep or let go.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2a2150",
+  "theme_color": "#2a2150",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/mask-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
