@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /days/assets/
+
+Sitemap: https://suzarun.github.io/days/sitemap.xml
