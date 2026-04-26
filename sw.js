@@ -1,72 +1,10 @@
-const CACHE_NAME = "still-pwa-cache-v1";
-
-const urlsToCache = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./script.js",
-  "./manifest.json",
-  "./public/pwa-icons/icons/icon-192x192.png",
-  "./public/pwa-icons/icons/icon-512x512.png",
-  "https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap",
-];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log("Opened cache");
-      return cache.addAll(urlsToCache);
-    }),
-  );
-});
-
-self.addEventListener("fetch", (event) => {
-  event.respondWith(
-    caches.match(event.request).then((response) => {
-      // Cache hit - return response
-      if (response) {
-        return response;
-      }
-
-      return fetch(event.request).then((response) => {
-        // Check if we received a valid response
-        if (!response || response.status !== 200 || response.type !== "basic") {
-          return response;
-        }
-
-        // IMPORTANT: Clone the response. A response is a stream
-        // and because we want the browser to consume the response
-        // as well as the cache consuming the response, we need
-        // to clone it so we have two streams.
-        var responseToCache = response.clone();
-
-        caches.open(CACHE_NAME).then((cache) => {
-          // only cache our own origin requests, or font APIs if safe
-          if (
-            event.request.url.startsWith(self.location.origin) ||
-            event.request.url.includes("fonts.")
-          ) {
-            cache.put(event.request, responseToCache);
-          }
-        });
-
-        return response;
-      });
-    }),
-  );
-});
-
-self.addEventListener("activate", (event) => {
-  const cacheWhitelist = [CACHE_NAME];
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheWhitelist.indexOf(cacheName) === -1) {
-            return caches.delete(cacheName);
-          }
-        }),
-      );
-    }),
-  );
+// Keeps the page working without internet. The song is never stored.
+const V = 'days-2c1e1299', FILES = ["./","kit.css","kit.js","style.css","script.js","words.js","manifest.webmanifest","404.html","fonts/kalam.woff2","fonts/yatra.woff2","icons/icon.svg","icons/icon-192.png"];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith('days-') && k !== V) || k === 'still-pwa-cache-v1').map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET' || u.origin !== location.origin || r.headers.has('range') || /\.(mp3|m4a)$/.test(u.pathname)) return;
+  if (r.mode === 'navigate') return e.respondWith(fetch(r).catch(() => caches.match('./')));
+  e.respondWith(caches.match(r, { ignoreSearch: true }).then(h => h || fetch(r)));
 });
